@@ -3,7 +3,7 @@ site_description = "Yuki Koyama"
 base_url = "https://quojama.com/"
 
 [build]
-ignore_files = ["README.md", "AGENTS.md"]
+ignore_files = ["README.md", "AGENTS.md", ".claude"]
 
 [build.markdown]
 allow_dangerous_html = true
