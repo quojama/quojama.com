@@ -7,7 +7,7 @@ VSS_SHA256_LINUX_AMD64 ?= a6bd846ff122c85e6284cc3756d8242d51df88beb3d4cac5f89856
 VSS_SHA256_DARWIN_ARM64 ?= 52a24f386318de3ff4c91696bf4e113ffc3d6afda04b307f558694782ce42024
 VSS_SHA256_WINDOWS_AMD64 ?= 63022ea4c81d1178cb6466b42630329dd1814c052bec464f8b8b304b51cc59de
 
-.PHONY: clean setup setup-mac setup-win build build-win serve serve-win
+.PHONY: clean clean-win setup setup-mac setup-win build build-win serve serve-win
 
 clean:
 	rm -rf ./vss_* ./vss
@@ -26,10 +26,14 @@ setup-mac: clean
 	tar -xvf vss_darwin_arm64.tar.gz
 	chmod +x vss
 
-setup-win: clean
-	curl -fsSLO $(VSS_RELEASE_URL)/vss_windows_amd64.zip
-	echo "$(VSS_SHA256_WINDOWS_AMD64)  vss_windows_amd64.zip" | sha256sum -c -
-	unzip -o vss_windows_amd64.zip
+# for Windows（make が cmd で動くので rm / sha256sum / unzip を使わず PowerShell で行う）
+clean-win:
+	powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue vss_*, vss, vss.exe; exit 0"
+
+setup-win: clean-win
+	curl.exe -fsSLO $(VSS_RELEASE_URL)/vss_windows_amd64.zip
+	powershell -NoProfile -Command "if ((Get-FileHash vss_windows_amd64.zip -Algorithm SHA256).Hash -ne '$(VSS_SHA256_WINDOWS_AMD64)') { Write-Error 'SHA256 mismatch: vss_windows_amd64.zip'; exit 1 }"
+	powershell -NoProfile -Command "Expand-Archive -Force vss_windows_amd64.zip ."
 
 build:
 	./vss build
