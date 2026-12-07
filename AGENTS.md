@@ -13,4 +13,5 @@ https://quojama.com/ の個人サイト。VSS でビルドし GitHub Pages で�
 - 本名は「小山 雄規（こやま ゆうき / Yuki Koyama）」、ハンドルネームは quojama。名前で検索されたときや AI に読まれたときに同じ人だと分かるよう、`layouts/default.html` の JSON-LD（Person の表記ゆれと読み）と `static/llms.txt` に入れている。変えるときは両方揃える。title・description・OG には本名を入れない。
 - `dist/` と `vss` バイナリはビルド生成物なので編集・コミットしない。
 - 確認は `make setup && make build`（Windows は `make setup-win && make build-win`、Mac は `make setup-mac && make build`）。
+- VSS の版は `Makefile` の `VSS_VERSION` と `VSS_SHA256_*` で固定している（今は `v2026.12.0`）。2026.x のアーカイブには `LICENSE` と `THIRD_PARTY_NOTICES.md` も入っていて、ルートに展開すると後者がページとして公開されるため、`make setup*` は本体だけ取り出す。v2026.10.1 から `vss build` が `dist/.gitignore` を作るが、`upload-pages-artifact` は隠しファイルを上げない設定（`include-hidden-files` なし）なので公開されない。
 - 独自ドメイン quojama.com は GitHub Pages の Settings → Pages（Custom domain）で設定済み。Actions デプロイなので `static/CNAME` は GitHub には読まれない。DNS はムームードメインのムームーDNS（A ×4 と www の CNAME）。
